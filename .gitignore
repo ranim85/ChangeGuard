@@ -1,0 +1,19 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+.pytest_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+.DS_Store
+.gradio/
+
+# data are downloaded by scripts/download_data.sh
+data/raw/
+
+# training outputs: only the small production models are versioned
+artifacts/**/preds/
+artifacts/**/curves/
+artifacts/jit/checkpoints/*
+!artifacts/jit/checkpoints/changeguard_bigru_attn.pt
+artifacts/logs/logkey_lstm.pt

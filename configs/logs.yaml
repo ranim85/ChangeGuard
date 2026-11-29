@@ -1,0 +1,27 @@
+# Unsupervised log anomaly detection (HDFS log-key sessions)
+seed: 42
+device: auto
+
+data:
+  dir: data/raw/hdfs
+  window: 10
+  val_fraction: 0.1     # held-out normal sessions, used for early stopping and to choose top-g
+
+train:
+  batch_size: 1024
+  epochs: 40
+  lr: 0.003
+  patience: 5
+
+model:
+  emb_dim: 32
+  hidden: 64
+  num_layers: 2
+  dropout: 0.1
+
+detection:
+  max_val_fpr: 0.01     # pick the smallest top-g whose false-alarm rate on validation normals <= 1 %
+  g_grid: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+
+output_dir: artifacts/logs
+cells: [gru, lstm]

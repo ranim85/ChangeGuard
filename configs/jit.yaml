@@ -1,0 +1,36 @@
+# Just-in-time change risk prediction (ApacheJIT)
+seed: 42
+device: auto
+
+data:
+  apachejit_dir: data/raw/apachejit
+  messages: data/raw/commit_messages.parquet
+  max_len: 48          # tokens kept from the commit message
+  history_k: 8         # previous changes of the project fed to the history GRU
+  min_freq: 3
+
+train:
+  batch_size: 256
+  epochs: 10
+  lr: 0.002
+  weight_decay: 0.0001
+  patience: 3          # early stopping on validation ROC-AUC
+  grad_clip: 1.0
+
+model:
+  emb_dim: 64
+  hidden: 64
+  dropout: 0.3
+
+output_dir: artifacts/jit
+main_experiment: changeguard_bigru_attn
+
+# Controlled comparison: every neural run shares data, budget and hyper-parameters.
+experiments:
+  - {name: logreg_metrics,        kind: baseline, estimator: logreg}
+  - {name: random_forest_metrics, kind: baseline, estimator: random_forest}
+  - {name: gru_history_metrics,   kind: neural, cell: gru,  use_message: false}
+  - {name: bigru_message_only,    kind: neural, cell: gru,  use_metrics: false, use_history: false}
+  - {name: bilstm_attn_full,      kind: neural, cell: lstm}
+  - {name: bigru_noattn_full,     kind: neural, cell: gru,  attention: false}
+  - {name: changeguard_bigru_attn, kind: neural, cell: gru}

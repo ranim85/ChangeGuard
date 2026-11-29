@@ -1,0 +1,7 @@
+data/
+.git/
+**/__pycache__
+artifacts/**/preds
+artifacts/**/curves
+docs/
+tests/

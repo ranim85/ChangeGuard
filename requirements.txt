@@ -1,0 +1,9 @@
+torch>=2.2
+numpy>=2.0
+pandas>=2.1
+pyarrow>=14
+scikit-learn>=1.4
+pyyaml>=6
+fastapi>=0.110
+uvicorn>=0.29
+pydantic>=2
