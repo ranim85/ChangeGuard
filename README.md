@@ -4,7 +4,7 @@
 
 **A GRU-based assistant that reviews software changes and delivery logs before they reach production.**
 
-[![CI](https://github.com/ranim85/changeguard/actions/workflows/ci.yml/badge.svg)](https://github.com/ranim85/changeguard/actions/workflows/ci.yml)
+[![CI](https://github.com/ranim85/ChangeGuard/actions/workflows/ci.yml/badge.svg)](https://github.com/ranim85/ChangeGuard/actions/workflows/ci.yml)
 ![Python](https://img.shields.io/badge/python-3.10%2B-blue)
 ![PyTorch](https://img.shields.io/badge/PyTorch-GRU-ee4c2c)
 ![License](https://img.shields.io/badge/license-MIT-green)
@@ -81,7 +81,7 @@ flowchart LR
 ## Quick start
 
 ```bash
-git clone https://github.com/ranim85/changeguard.git && cd changeguard
+git clone https://github.com/ranim85/ChangeGuard.git && cd ChangeGuard
 python -m venv .venv && source .venv/bin/activate
 pip install torch --index-url https://download.pytorch.org/whl/cpu   # CPU build is enough
 pip install -e ".[dev,demo]"
