@@ -211,8 +211,8 @@ request, scores each new commit and posts (and keeps updated) a single review co
 at the top of this page. A second workflow ([`ci.yml`](.github/workflows/ci.yml)) runs lint and tests, then
 builds the Docker image and smoke-tests the API.
 
-<!-- After opening your first pull request, add a screenshot of the real bot comment:
-<p align="center"><img src="docs/images/github_pr_comment.png" width="800"></p> -->
+Real comment posted by the bot on a pull request of this repository:
+<p align="center"><img src="docs/images/github_pr_comment.png" width="800" alt="ChangeGuard bot on a real pull request"></p>
 
 ## Methodology
 
